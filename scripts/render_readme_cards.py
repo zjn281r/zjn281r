@@ -114,43 +114,51 @@ def hero() -> None:
 
 
 def tiles() -> None:
-    h = 210
-    pad_x = 40
+    h = 700
+    pad_x = 80
     items = [
-        ("01", "WORK", "Selected systems and products", "#173047", BLUE, "zjn281r.tech/#vault"),
-        ("02", "CAPABILITIES", "Growth, creative, digital, spatial", "#12302e", CYAN, "zjn281r.tech/#capabilities"),
-        ("03", "CONTACT", "Start a conversation", "#283021", LIME, "mailto:zjn281r@gmail.com"),
+        ("WORK", "Selected systems", "Selected products and experiences.", BLUE, "zjn281r.tech/#vault"),
+        ("CAPABILITIES", "Growth & design", "Brand, digital, and spatial work.", CYAN, "zjn281r.tech/#capabilities"),
+        ("CONTACT", "Let's talk", "Start a conversation about your next idea.", LIME, "mailto:zjn281r@gmail.com"),
     ]
-    for i, (number, title, desc, fill, accent, href) in enumerate(items):
-        wrapped = wrap(desc, 42)
-        desc_y = 104 if len(wrapped) == 1 else 94
-        desc_svg = lines(pad_x, desc_y, wrapped, 34, f'font-family="{SERIF}" font-size="30" fill="{INK}"')
+    for i, (title, headline, desc, accent, href) in enumerate(items):
+        wrapped = wrap(desc, 36)
+        desc_y = 548 if len(wrapped) == 1 else 526
+        desc_svg = lines(pad_x, desc_y, wrapped, 52, f'font-family="{SANS}" font-size="43" fill="{MUTED}"')
         body = (
-            f'<rect width="{WIDTH}" height="{h}" rx="16" fill="{fill}" stroke="{accent}" stroke-opacity=".35"/>'
+            f'<rect width="{WIDTH}" height="{h}" rx="16" fill="{PANEL}" stroke="{accent}" stroke-opacity=".28"/>'
+            f'<circle cx="850" cy="156" r="112" fill="{accent}" fill-opacity=".06"/>'
+            f'<circle cx="850" cy="156" r="112" fill="none" stroke="{accent}" stroke-opacity=".2"/>'
             f'<g class="rise" {delay(1.15 + i * .18)}>'
-            f'<text x="{pad_x}" y="44" font-family="{MONO}" font-size="12" letter-spacing="1.4" fill="{accent}">{number} / {title}</text>'
-            f'<text x="{WIDTH - pad_x}" y="44" text-anchor="end" font-family="{MONO}" font-size="18" fill="{accent}">↗</text>'
+            f'<text x="{pad_x}" y="134" font-family="{MONO}" font-size="34" font-weight="600" letter-spacing="1.5" fill="{MUTED}">{title}</text>'
+            f'<text x="{WIDTH - pad_x}" y="134" text-anchor="end" font-family="{SANS}" font-size="38" fill="{accent}">→</text>'
+            f'<text x="{pad_x}" y="408" font-family="{SERIF}" font-style="italic" font-size="100" fill="{accent}">{escape(headline)}</text>'
             f'{desc_svg}'
-            f'<line x1="{pad_x}" y1="156" x2="{WIDTH - pad_x}" y2="156" stroke="{accent}" stroke-opacity=".3"/>'
-            f'<text x="{pad_x}" y="182" font-family="{MONO}" font-size="11" letter-spacing="1" fill="{MUTED}">OPEN LINK</text>'
-            f'<text x="{WIDTH - pad_x}" y="182" text-anchor="end" font-family="{MONO}" font-size="11" fill="{accent}">{escape(href)}</text>'
             f'</g>'
+            f'<title>{escape(title)}: {escape(desc)} ({escape(href)})</title>'
         )
-        svg(f"tile-{i+1}.svg", h, body, ("serif", "mono"), f"{title}: {desc}")
+        svg(f"tile-{i+1}.svg", h, body, ("serif", "serif-i", "sans", "mono"), f"{title}: {headline}. {desc}")
 
 
 def activity(data: dict) -> None:
-    h, monthly = 350, data["monthly"][-12:]
+    h, monthly = 370, data["monthly"][-12:]
     maximum = max((item["total"] for item in monthly), default=1)
-    bars, x0, base, bw, gap = [], 68, 282, 48, 13
+    bars, x0, base, bw, gap = [], 44, 294, 40, 11
     for i, item in enumerate(monthly):
-        bh, x = max(8, item["total"] / maximum * 150), x0 + i * (bw + gap)
+        bh, x = max(8, item["total"] / maximum * 156), x0 + i * (bw + gap)
         month = dt.date.fromisoformat(item["month"] + "-01").strftime("%b")
-        color = BLUE if item["total"] == maximum else PANEL_2
-        bars.append(f'<rect class="grow" {delay(2+i*.08)} x="{x}" y="{base-bh:.1f}" width="{bw}" height="{bh:.1f}" rx="5" fill="{color}"><title>{month}: {item["total"]:,}</title></rect><text x="{x+bw/2}" y="{base+22}" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{FAINT}">{month}</text>')
-    cs, active, busiest = data["current_streak"]["length"], data["active_days"], data["best_day"]["count"]
-    body = f'''<rect width="{WIDTH}" height="{h}" rx="16" fill="{PANEL}" stroke="{RULE}"/><text class="fade" {delay(1.85)} x="40" y="48" font-family="{MONO}" font-size="11" letter-spacing="1.1" fill="{MUTED}">CONTRIBUTIONS / LAST 12 MONTHS</text><text class="rise" {delay(1.95)} x="40" y="104" font-family="{SERIF}" font-size="50" fill="{INK}">{data["total_contributions"]:,} <tspan font-style="italic" fill="{BLUE}">contributions</tspan></text>{''.join(bars)}<line x1="650" y1="68" x2="650" y2="296" stroke="{RULE}"/><g class="rise" {delay(2.45)}><text x="690" y="104" font-family="{SERIF}" font-size="36" fill="{BLUE}">{cs}</text><text x="690" y="128" font-family="{MONO}" font-size="11" fill="{MUTED}">DAY STREAK</text><text x="690" y="185" font-family="{SERIF}" font-size="36" fill="{CYAN}">{active}</text><text x="690" y="209" font-family="{MONO}" font-size="11" fill="{MUTED}">ACTIVE DAYS</text><text x="690" y="266" font-family="{SERIF}" font-size="36" fill="{LIME}">{busiest}</text><text x="690" y="290" font-family="{MONO}" font-size="11" fill="{MUTED}">BUSIEST DAY</text></g>'''
-    svg("activity.svg", h, body, ("serif", "serif-i", "mono"), f'{data["total_contributions"]:,} contributions, {cs}-day streak, {active} active days, busiest day {busiest}.')
+        color = BLUE if item["total"] == maximum else "#355e8d" if i == len(monthly) - 1 else "#213a56"
+        count = f'<text x="{x+bw/2}" y="{base-bh-12:.1f}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{BLUE}">{item["total"]:,}</text>' if item["total"] == maximum else ""
+        bars.append(f'<rect class="grow" {delay(2+i*.08)} x="{x}" y="{base-bh:.1f}" width="{bw}" height="{bh:.1f}" rx="5" fill="{color}"><title>{month}: {item["total"]:,}</title></rect>{count}<text x="{x+bw/2}" y="{base+24}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{MUTED}">{month}</text>')
+    cs, longest = data["current_streak"]["length"], data["longest_streak"]["length"]
+    active, busiest = data["active_days"], data["best_day"]["count"]
+    start = dt.date.fromisoformat(data["range"]["start"])
+    end = dt.date.fromisoformat(data["range"]["end"])
+    days_in_range = (end - start).days + 1
+    busiest_date = dt.date.fromisoformat(data["best_day"]["date"])
+    busiest_date_label = f"{busiest_date.strftime('%b')} {busiest_date.day}"
+    body = f'''<rect width="{WIDTH}" height="{h}" rx="16" fill="{PANEL}" stroke="{RULE}"/><text class="fade" {delay(1.85)} x="44" y="50" font-family="{MONO}" font-size="12" letter-spacing="1.1" fill="{MUTED}">THE LAST 12 MONTHS ON GITHUB</text><text class="rise" {delay(1.95)} x="44" y="105" font-family="{SERIF}" font-size="50" fill="{INK}">{data["total_contributions"]:,} <tspan font-style="italic" fill="{BLUE}">contributions</tspan></text>{''.join(bars)}<line x1="674" y1="70" x2="674" y2="330" stroke="{RULE}"/><g class="rise" {delay(2.45)}><text x="710" y="116" font-family="{SERIF}" font-size="40" fill="{BLUE}">{cs} days</text><text x="710" y="143" font-family="{SANS}" font-size="14" fill="{MUTED}">current · longest {longest} days</text><line x1="710" y1="166" x2="924" y2="166" stroke="{RULE}"/><text x="710" y="216" font-family="{SERIF}" font-size="38" fill="{CYAN}">{active} / {days_in_range}</text><text x="710" y="243" font-family="{SANS}" font-size="14" fill="{MUTED}">days with a contribution</text><line x1="710" y1="266" x2="924" y2="266" stroke="{RULE}"/><text x="710" y="316" font-family="{SERIF}" font-size="38" fill="{LIME}">{busiest}</text><text x="710" y="343" font-family="{SANS}" font-size="14" fill="{MUTED}">on the busiest day · {busiest_date_label}</text></g>'''
+    svg("activity.svg", h, body, ("serif", "serif-i", "sans", "mono"), f'{data["total_contributions"]:,} contributions, {cs}-day current streak, {active} active days, busiest day {busiest}.')
 
 
 def repos(data: dict) -> None:
