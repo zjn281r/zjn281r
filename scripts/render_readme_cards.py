@@ -115,7 +115,7 @@ def hero() -> None:
 
 def tiles() -> None:
     h = 700
-    pad_x = 100
+    pad_x = 80
     items = [
         ("WORK", "Selected systems", "Selected products and experiences.", BLUE, BG, "zjn281r.tech/#vault"),
         ("CAPABILITIES", "Growth & design", "Brand, digital, and spatial work.", CYAN, BG, "zjn281r.tech/#capabilities"),
@@ -126,9 +126,9 @@ def tiles() -> None:
         desc_y = 548 if len(wrapped) == 1 else 526
         desc_svg = lines(pad_x, desc_y, wrapped, 52, f'font-family="{SANS}" font-size="43" fill="{ink}"')
         body = (
-            f'<rect class="fade" {delay(.95 + i * .14)} x="20" y="24" width="{WIDTH - 40}" height="{h - 48}" rx="16" fill="{fill}" stroke="{BG}" stroke-opacity=".16"/>'
-            f'<circle class="pulse" cx="824" cy="156" r="112" fill="{BG}" fill-opacity=".06"/>'
-            f'<circle cx="824" cy="156" r="112" fill="none" stroke="{BG}" stroke-opacity=".16"/>'
+            f'<rect class="fade" {delay(.95 + i * .14)} width="{WIDTH}" height="{h}" rx="16" fill="{fill}" stroke="{BG}" stroke-opacity=".16"/>'
+            f'<circle class="pulse" cx="850" cy="156" r="112" fill="{BG}" fill-opacity=".06"/>'
+            f'<circle cx="850" cy="156" r="112" fill="none" stroke="{BG}" stroke-opacity=".16"/>'
             f'<g class="rise" {delay(1.15 + i * .18)}>'
             f'<text x="{pad_x}" y="134" font-family="{MONO}" font-size="34" font-weight="600" letter-spacing="1.5" fill="{ink}">{title}</text>'
             f'<text x="{WIDTH - pad_x}" y="134" text-anchor="end" font-family="{SANS}" font-size="38" fill="{ink}">→</text>'
