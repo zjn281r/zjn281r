@@ -104,7 +104,7 @@ def hero() -> None:
     if PORTRAIT.exists():
         encoded = base64.b64encode(PORTRAIT.read_bytes()).decode()
         portrait = f'<clipPath id="portrait"><circle cx="790" cy="190" r="112"/></clipPath><image href="data:image/jpeg;base64,{encoded}" x="678" y="78" width="224" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait)" opacity=".92"/>'
-    body = f'''<rect width="{WIDTH}" height="{h}" rx="16" fill="{BG}"/><path class="drift smil" d="M610 190c80-126 244-126 324 0s-80 126-160 0-244-126-324 0" fill="none" stroke="{BLUE}" stroke-opacity=".22">{smil}</path>
+    body = f'''<rect class="fade" {delay(0)} width="{WIDTH}" height="{h}" rx="16" fill="{BG}"/><path class="drift smil" d="M610 190c80-126 244-126 324 0s-80 126-160 0-244-126-324 0" fill="none" stroke="{BLUE}" stroke-opacity=".22">{smil}</path>
 <circle class="pulse" cx="80" cy="68" r="5" fill="{LIME}"/><text class="fade" {delay(.1)} x="98" y="73" font-family="{MONO}" font-size="12" letter-spacing="1.2" fill="{MUTED}">NASSER HUSSAIN / ZJN281R</text>
 <text class="rise" {delay(.25)} x="72" y="175" font-family="{SERIF}" font-size="76" fill="{INK}">Designing systems</text><text class="rise" {delay(.4)} x="72" y="248" font-family="{SERIF}" font-style="italic" font-size="76" fill="{BLUE}">for real momentum.</text>
 <g class="rise" {delay(.62)}>{lines(76, 300, ['Brand, digital product, and growth—made clear,', 'useful, and built to move people forward.'], 24, f'font-family="{SANS}" font-size="17" fill="{MUTED}"')}</g>
@@ -115,24 +115,24 @@ def hero() -> None:
 
 def tiles() -> None:
     h = 700
-    pad_x = 80
+    pad_x = 100
     items = [
-        ("WORK", "Selected systems", "Selected products and experiences.", BLUE, "zjn281r.tech/#vault"),
-        ("CAPABILITIES", "Growth & design", "Brand, digital, and spatial work.", CYAN, "zjn281r.tech/#capabilities"),
-        ("CONTACT", "Let's talk", "Start a conversation about your next idea.", LIME, "mailto:zjn281r@gmail.com"),
+        ("WORK", "Selected systems", "Selected products and experiences.", BLUE, BG, "zjn281r.tech/#vault"),
+        ("CAPABILITIES", "Growth & design", "Brand, digital, and spatial work.", CYAN, BG, "zjn281r.tech/#capabilities"),
+        ("CONTACT", "Let's talk", "Start a conversation about your next idea.", LIME, BG, "mailto:zjn281r@gmail.com"),
     ]
-    for i, (title, headline, desc, accent, href) in enumerate(items):
+    for i, (title, headline, desc, fill, ink, href) in enumerate(items):
         wrapped = wrap(desc, 36)
         desc_y = 548 if len(wrapped) == 1 else 526
-        desc_svg = lines(pad_x, desc_y, wrapped, 52, f'font-family="{SANS}" font-size="43" fill="{MUTED}"')
+        desc_svg = lines(pad_x, desc_y, wrapped, 52, f'font-family="{SANS}" font-size="43" fill="{ink}"')
         body = (
-            f'<rect width="{WIDTH}" height="{h}" rx="16" fill="{PANEL}" stroke="{accent}" stroke-opacity=".28"/>'
-            f'<circle cx="850" cy="156" r="112" fill="{accent}" fill-opacity=".06"/>'
-            f'<circle cx="850" cy="156" r="112" fill="none" stroke="{accent}" stroke-opacity=".2"/>'
+            f'<rect class="fade" {delay(.95 + i * .14)} x="20" y="24" width="{WIDTH - 40}" height="{h - 48}" rx="16" fill="{fill}" stroke="{BG}" stroke-opacity=".16"/>'
+            f'<circle class="pulse" cx="824" cy="156" r="112" fill="{BG}" fill-opacity=".06"/>'
+            f'<circle cx="824" cy="156" r="112" fill="none" stroke="{BG}" stroke-opacity=".16"/>'
             f'<g class="rise" {delay(1.15 + i * .18)}>'
-            f'<text x="{pad_x}" y="134" font-family="{MONO}" font-size="34" font-weight="600" letter-spacing="1.5" fill="{MUTED}">{title}</text>'
-            f'<text x="{WIDTH - pad_x}" y="134" text-anchor="end" font-family="{SANS}" font-size="38" fill="{accent}">→</text>'
-            f'<text x="{pad_x}" y="408" font-family="{SERIF}" font-style="italic" font-size="100" fill="{accent}">{escape(headline)}</text>'
+            f'<text x="{pad_x}" y="134" font-family="{MONO}" font-size="34" font-weight="600" letter-spacing="1.5" fill="{ink}">{title}</text>'
+            f'<text x="{WIDTH - pad_x}" y="134" text-anchor="end" font-family="{SANS}" font-size="38" fill="{ink}">→</text>'
+            f'<text x="{pad_x}" y="408" font-family="{SERIF}" font-style="italic" font-size="100" fill="{ink}">{escape(headline)}</text>'
             f'{desc_svg}'
             f'</g>'
             f'<title>{escape(title)}: {escape(desc)} ({escape(href)})</title>'
@@ -147,7 +147,7 @@ def activity(data: dict) -> None:
     for i, item in enumerate(monthly):
         bh, x = max(8, item["total"] / maximum * 156), x0 + i * (bw + gap)
         month = dt.date.fromisoformat(item["month"] + "-01").strftime("%b")
-        color = BLUE if item["total"] == maximum else "#355e8d" if i == len(monthly) - 1 else "#213a56"
+        color = BLUE if item["total"] == maximum else "#4c7fbe" if i == len(monthly) - 1 else "#355e8d"
         count = f'<text x="{x+bw/2}" y="{base-bh-12:.1f}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{BLUE}">{item["total"]:,}</text>' if item["total"] == maximum else ""
         bars.append(f'<rect class="grow" {delay(2+i*.08)} x="{x}" y="{base-bh:.1f}" width="{bw}" height="{bh:.1f}" rx="5" fill="{color}"><title>{month}: {item["total"]:,}</title></rect>{count}<text x="{x+bw/2}" y="{base+24}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{MUTED}">{month}</text>')
     cs, longest = data["current_streak"]["length"], data["longest_streak"]["length"]
@@ -157,7 +157,7 @@ def activity(data: dict) -> None:
     days_in_range = (end - start).days + 1
     busiest_date = dt.date.fromisoformat(data["best_day"]["date"])
     busiest_date_label = f"{busiest_date.strftime('%b')} {busiest_date.day}"
-    body = f'''<rect width="{WIDTH}" height="{h}" rx="16" fill="{PANEL}" stroke="{RULE}"/><text class="fade" {delay(1.85)} x="44" y="50" font-family="{MONO}" font-size="12" letter-spacing="1.1" fill="{MUTED}">THE LAST 12 MONTHS ON GITHUB</text><text class="rise" {delay(1.95)} x="44" y="105" font-family="{SERIF}" font-size="50" fill="{INK}">{data["total_contributions"]:,} <tspan font-style="italic" fill="{BLUE}">contributions</tspan></text>{''.join(bars)}<line x1="674" y1="70" x2="674" y2="330" stroke="{RULE}"/><g class="rise" {delay(2.45)}><text x="710" y="116" font-family="{SERIF}" font-size="40" fill="{BLUE}">{cs} days</text><text x="710" y="143" font-family="{SANS}" font-size="14" fill="{MUTED}">current · longest {longest} days</text><line x1="710" y1="166" x2="924" y2="166" stroke="{RULE}"/><text x="710" y="216" font-family="{SERIF}" font-size="38" fill="{CYAN}">{active} / {days_in_range}</text><text x="710" y="243" font-family="{SANS}" font-size="14" fill="{MUTED}">days with a contribution</text><line x1="710" y1="266" x2="924" y2="266" stroke="{RULE}"/><text x="710" y="316" font-family="{SERIF}" font-size="38" fill="{LIME}">{busiest}</text><text x="710" y="343" font-family="{SANS}" font-size="14" fill="{MUTED}">on the busiest day · {busiest_date_label}</text></g>'''
+    body = f'''<rect class="fade" {delay(1.7)} width="{WIDTH}" height="{h}" rx="16" fill="{PANEL_2}" stroke="{RULE}"/><text class="fade" {delay(1.85)} x="44" y="50" font-family="{MONO}" font-size="12" letter-spacing="1.1" fill="{MUTED}">THE LAST 12 MONTHS ON GITHUB</text><text class="rise" {delay(1.95)} x="44" y="105" font-family="{SERIF}" font-size="50" fill="{INK}">{data["total_contributions"]:,} <tspan font-style="italic" fill="{BLUE}">contributions</tspan></text>{''.join(bars)}<line x1="674" y1="70" x2="674" y2="330" stroke="{RULE}"/><g class="rise" {delay(2.45)}><text x="710" y="116" font-family="{SERIF}" font-size="40" fill="{BLUE}">{cs} days</text><text x="710" y="143" font-family="{SANS}" font-size="14" fill="{MUTED}">current · longest {longest} days</text><line x1="710" y1="166" x2="924" y2="166" stroke="{RULE}"/><text x="710" y="216" font-family="{SERIF}" font-size="38" fill="{CYAN}">{active} / {days_in_range}</text><text x="710" y="243" font-family="{SANS}" font-size="14" fill="{MUTED}">days with a contribution</text><line x1="710" y1="266" x2="924" y2="266" stroke="{RULE}"/><text x="710" y="316" font-family="{SERIF}" font-size="38" fill="{LIME}">{busiest}</text><text x="710" y="343" font-family="{SANS}" font-size="14" fill="{MUTED}">on the busiest day · {busiest_date_label}</text></g>'''
     svg("activity.svg", h, body, ("serif", "serif-i", "sans", "mono"), f'{data["total_contributions"]:,} contributions, {cs}-day current streak, {active} active days, busiest day {busiest}.')
 
 
@@ -165,7 +165,7 @@ def repos(data: dict) -> None:
     featured = data.get("featured_repos") or [{"name": "zjn281r", "description": "Design systems, profile art, and experiments by Nasser Hussain.", "language": "SVG / Python", "url": "https://github.com/zjn281r/zjn281r"}]
     for i, repo in enumerate(featured):
         name, desc = repo["name"].split("/")[-1], repo.get("description") or "A featured project by zjn281r."
-        body = f'''<rect width="{WIDTH}" height="170" rx="16" fill="{PANEL}" stroke="{RULE}"/><g class="rise" {delay(3+i*.18)}><circle cx="42" cy="42" r="5" fill="{BLUE}"/><text x="60" y="48" font-family="{SANS}" font-weight="600" font-size="22" fill="{INK}">{escape(name)}</text><text x="42" y="88" font-family="{SANS}" font-size="15" fill="{MUTED}">{escape(desc[:105])}</text><text x="42" y="132" font-family="{MONO}" font-size="11" fill="{FAINT}">{escape(repo.get("language", "PROJECT"))}</text><text x="900" y="132" text-anchor="end" font-family="{MONO}" font-size="11" fill="{BLUE}">VIEW ON GITHUB ↗</text></g>'''
+        body = f'''<rect class="fade" {delay(2.9+i*.18)} width="{WIDTH}" height="170" rx="16" fill="{PANEL_2}" stroke="{RULE}"/><g class="rise" {delay(3+i*.18)}><circle cx="42" cy="42" r="5" fill="{BLUE}"/><text x="60" y="48" font-family="{SANS}" font-weight="600" font-size="22" fill="{INK}">{escape(name)}</text><text x="42" y="88" font-family="{SANS}" font-size="15" fill="{MUTED}">{escape(desc[:105])}</text><text x="42" y="132" font-family="{MONO}" font-size="11" fill="{FAINT}">{escape(repo.get("language", "PROJECT"))}</text><text x="900" y="132" text-anchor="end" font-family="{MONO}" font-size="11" fill="{BLUE}">VIEW ON GITHUB ↗</text></g>'''
         svg(f"repo-{name}.svg", 170, body, ("sans", "mono"), f"Featured repository {name}: {desc}")
 
 
@@ -181,7 +181,7 @@ def heatmap(data: dict) -> None:
         cells.append(f'<rect class="rise" {delay(3.2+col*.018+row*.01)} x="{x0+col*step}" y="{y0+row*step}" width="{cell}" height="{cell}" rx="3" fill="{levels[level]}"><title>{day["date"]}: {day["count"]} contributions</title></rect>')
     cols = (len(days) + lead + 6) // 7
     labels = "".join(f'<text x="{x0+col*step}" y="204" font-family="{MONO}" font-size="10" fill="{FAINT}">{month}</text>' for col, month in months if col < cols-2)
-    body = f'''<rect width="{WIDTH}" height="250" rx="16" fill="{BG}" stroke="{RULE}"/><text class="rise" {delay(3)} x="40" y="48" font-family="{SERIF}" font-size="30" fill="{INK}">Every day, <tspan font-style="italic" fill="{BLUE}">in blue.</tspan></text><text x="920" y="48" text-anchor="end" font-family="{MONO}" font-size="10" fill="{FAINT}">REFRESHED DAILY</text>{''.join(cells)}{labels}<text x="40" y="226" font-family="{MONO}" font-size="10" fill="{FAINT}">zjn281r.tech / github.com/zjn281r</text>'''
+    body = f'''<rect class="fade" {delay(2.8)} width="{WIDTH}" height="250" rx="16" fill="{PANEL}" stroke="{RULE}"/><text class="rise" {delay(3)} x="40" y="48" font-family="{SERIF}" font-size="30" fill="{INK}">Every day, <tspan font-style="italic" fill="{BLUE}">in blue.</tspan></text><text x="920" y="48" text-anchor="end" font-family="{MONO}" font-size="10" fill="{FAINT}">REFRESHED DAILY</text>{''.join(cells)}{labels}<text x="40" y="226" font-family="{MONO}" font-size="10" fill="{FAINT}">zjn281r.tech / github.com/zjn281r</text>'''
     svg("heatmap.svg", 250, body, ("serif", "serif-i", "mono"), "zjn281r contribution graph in the zjn281r.tech brand blue.")
 
 
